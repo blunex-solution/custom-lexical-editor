@@ -1,0 +1,4262 @@
+/* Lexical Playground (https://playground.lexical.dev/) 느낌에 맞춘 스타일 */
+.pol-lexical-editor-root {
+  --lex-border: #ddd;
+  --lex-toolbar-bg: #f5f5f5;
+  --lex-toolbar-btn-hover: #e8e8e8;
+  --lex-editor-bg: #fff;
+  --lex-accent: #3b82f6;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+.pol-lexical-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--lex-toolbar-bg);
+  border: 1px solid var(--lex-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.pol-lexical-toolbar__sep {
+  width: 1px;
+  height: 22px;
+  background: #ccc;
+  margin: 0 4px;
+}
+
+.pol-lexical-toolbar button {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #333;
+}
+
+.pol-lexical-toolbar button:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lexical-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lexical-toolbar button.is-active {
+  background: #dbeafe;
+  border-color: var(--lex-accent);
+  color: #1d4ed8;
+}
+
+.pol-lexical-toolbar__font-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pol-lexical-toolbar__font-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pol-lexical-toolbar__font-icon {
+  font-size: 14px;
+  font-weight: 700;
+  color: #555;
+  line-height: 1;
+}
+
+.pol-lexical-toolbar__select {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  padding: 3px 6px;
+  font-size: 13px;
+  color: #333;
+  min-width: 96px;
+  max-width: 140px;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.pol-lexical-toolbar__select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lexical-toolbar__font-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  padding: 1px 2px;
+}
+
+.pol-lexical-toolbar__size-btn {
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+
+.pol-lexical-toolbar__size-btn:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lexical-toolbar__size-input {
+  width: 40px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+  padding: 2px 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.pol-lexical-toolbar__size-input::-webkit-outer-spin-button,
+.pol-lexical-toolbar__size-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pol-lexical-toolbar__line-height {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  padding: 1px 4px 1px 6px;
+  margin-left: 4px;
+}
+
+.pol-lexical-toolbar__line-height-label {
+  font-size: 11px;
+  color: #555;
+  white-space: nowrap;
+  margin-right: 2px;
+  user-select: none;
+}
+
+.pol-lexical-toolbar__line-height-input {
+  width: 36px;
+}
+
+.pol-lexical-toolbar__line-height-unit {
+  font-size: 11px;
+  color: #666;
+  margin-right: 2px;
+  user-select: none;
+}
+
+.pol-lexical-toolbar__size-input:disabled {
+  opacity: 0.45;
+}
+
+.pol-lex-insert-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pol-lex-insert-trigger {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 600;
+}
+
+.pol-lex-insert-trigger:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lex-insert-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-cell-bg-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.pol-lex-cell-bg-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #9ca3af;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.pol-lex-cell-bg-menu {
+  min-width: 220px;
+  padding: 8px 12px 12px;
+}
+
+/* 글자색 — 한글오피스 스타일 */
+.pol-lex-text-color-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.pol-lex-text-color-trigger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 32px;
+  height: 30px;
+  padding: 2px 4px 1px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  color: #111;
+}
+
+.pol-lex-text-color-trigger:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lex-text-color-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-text-color-trigger__glyph {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pol-lex-text-color-trigger__bar {
+  display: block;
+  width: 18px;
+  height: 3px;
+  border-radius: 1px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.pol-lex-text-color-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 200;
+  min-width: 220px;
+  padding: 8px 10px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.pol-lex-text-color-menu__title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.pol-lex-text-color-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 16px);
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.pol-lex-text-color-picker__grid button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.pol-lex-text-color-picker__grid button.is-active {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.pol-lex-text-color-picker__custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.pol-lex-text-color-picker__custom input[type='color'] {
+  width: 36px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pol-lex-text-color-picker__auto {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #f9fafb;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.pol-lex-text-color-picker__auto:hover {
+  background: #f3f4f6;
+}
+
+.pol-lex-cell-align-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pol-lex-cell-align-btn {
+  border: none;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}
+
+.pol-lex-cell-align-btn:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lex-cell-align-btn.is-active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.pol-lex-cell-align-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-row-height-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pol-lex-row-height-btn {
+  border: none;
+  background: transparent;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+
+.pol-lex-row-height-btn:hover:not(:disabled) {
+  background: var(--lex-toolbar-btn-hover);
+}
+
+.pol-lex-row-height-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-row-height-input {
+  width: 52px;
+  height: 28px;
+  border: none;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  padding: 0 4px;
+  font-size: 12px;
+  text-align: center;
+  color: #333;
+  background: #fff;
+}
+
+.pol-lex-row-height-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-table-cell--align-left {
+  text-align: left !important;
+}
+
+.pol-lex-table-cell--align-center {
+  text-align: center !important;
+}
+
+.pol-lex-table-cell--align-right {
+  text-align: right !important;
+}
+
+.pol-lex-table-cell--valign-middle {
+  vertical-align: middle !important;
+}
+
+.pol-lex-table-cell--valign-bottom {
+  vertical-align: bottom !important;
+}
+
+.pol-lex-insert-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 260px;
+  max-width: 360px;
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  z-index: 50;
+  background: #fff;
+  border: 1px solid var(--lex-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+}
+
+.pol-lex-extras-menu {
+  min-width: 280px;
+  max-width: 380px;
+}
+
+.pol-lex-table-insert-menu {
+  min-width: 220px;
+}
+
+.pol-lex-insert-section {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 12px 4px;
+}
+
+.pol-lex-insert-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  cursor: pointer;
+  color: #222;
+}
+
+.pol-lex-insert-item:hover:not(:disabled) {
+  background: #f0f6ff;
+}
+
+.pol-lex-insert-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-insert-foot {
+  margin: 8px 12px 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #777;
+}
+
+.pol-lex-list-checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.4em 0;
+}
+
+.pol-lex-listitem-checked,
+.pol-lex-listitem-unchecked {
+  position: relative;
+  padding-left: 1.5rem;
+  margin: 0.2em 0;
+  list-style: none;
+}
+
+.pol-lex-listitem-checked::before {
+  content: '☑';
+  position: absolute;
+  left: 0;
+  color: #16a34a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pol-lex-listitem-unchecked::before {
+  content: '☐';
+  position: absolute;
+  left: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pol-lexical-inner {
+  position: relative;
+  border: 1px solid var(--lex-border);
+  border-radius: 0 0 8px 8px;
+  background: var(--lex-editor-bg);
+  min-height: 420px;
+}
+
+/* A4 등 용지 모드: 패널 안에 맞춰 축소해 세로 스크롤 없이 한눈에 보기 */
+.pol-lexical-inner.pol-lex-page-layout:not(.pol-lex-page-layout--pageless) {
+  --pol-page-fit-scale: 1;
+  height: clamp(380px, calc(100vh - 260px), 720px);
+  max-height: calc(100vh - 260px);
+  min-height: 380px;
+  overflow: hidden;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #e8eaed;
+}
+
+.pol-lex-page-fit-host {
+  margin: 0 auto;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pol-lex-page-fit-scaler {
+  /* transform: scale 은 contenteditable 클릭·커서 위치가 어긋남 → zoom 사용 */
+  zoom: var(--pol-page-fit-scale, 1);
+  width: var(--pol-page-width);
+}
+
+.pol-lex-page-fit-scaler > .pol-lex-page-canvas {
+  width: var(--pol-page-width);
+  min-height: var(--pol-page-min-height);
+  max-width: none;
+}
+
+/* 용지 크기 (Playground Page size) */
+.pol-lex-page-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.pol-lex-page-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  padding: 3px 8px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  max-width: 160px;
+}
+
+.pol-lex-page-menu-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pol-lex-page-menu-trigger__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.pol-lex-page-menu-trigger__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pol-lex-page-menu-trigger__caret {
+  font-size: 9px;
+  color: #666;
+}
+
+.pol-lex-page-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 260px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 4px 0;
+}
+
+.pol-lex-page-menu__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pol-lex-page-menu__section-head:hover {
+  background: #f3f4f6;
+}
+
+.pol-lex-page-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px;
+}
+
+.pol-lex-page-menu__item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 7px 12px 7px 20px;
+  font-size: 13px;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pol-lex-page-menu__item:hover {
+  background: #f3f4f6;
+}
+
+.pol-lex-page-menu__item.is-selected {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.pol-lex-page-layout:not(.pol-lex-page-layout--pageless) .pol-lex-page-canvas {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--pol-page-width);
+  min-height: var(--pol-page-min-height);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background: #fff;
+  border: 1px solid #dadce0;
+  box-shadow:
+    0 1px 3px rgba(60, 64, 67, 0.12),
+    0 4px 12px rgba(60, 64, 67, 0.08);
+}
+
+.pol-lex-page-layout:not(.pol-lex-page-layout--pageless) .pol-lexical-content-editable {
+  padding: var(--pol-page-padding-top, 15mm) var(--pol-page-padding-x, 20mm)
+    var(--pol-page-padding-bottom, 15mm);
+  min-height: var(--pol-page-min-height);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.pol-lex-page-layout:not(.pol-lex-page-layout--pageless) .pol-lexical-placeholder {
+  top: var(--pol-page-padding-top, 15mm);
+  left: var(--pol-page-padding-x, 20mm);
+}
+
+.pol-lex-page-layout--pageless .pol-lex-page-canvas {
+  width: 100%;
+  min-height: inherit;
+}
+
+.pol-lexical-content-editable {
+  outline: none;
+  padding: 16px 18px 48px 44px;
+  min-height: 380px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #111;
+}
+
+.pol-lex-page-canvas--paginated {
+  background: #e8eaed;
+  overflow: visible;
+  min-height: var(--pol-page-canvas-height, var(--pol-page-min-height));
+  max-height: none;
+}
+
+.pol-lex-page-canvas--paginated.pol-lex-page-canvas--page-limit {
+  overflow: hidden;
+}
+
+.pol-lex-page-canvas--paginated .pol-lexical-content-editable {
+  position: relative;
+  z-index: 2;
+  min-height: var(--pol-page-height-px, 1122px);
+  max-height: none;
+  overflow: visible;
+  box-sizing: border-box;
+  /* repeating-gradient 의 transparent 구간은 클릭이 통과할 수 있음 → 단색 배경 */
+  background: #fff;
+}
+
+.pol-lex-page-canvas--paginated.pol-lex-page-canvas--page-limit::after {
+  content: '최대 2쪽까지 작성할 수 있습니다';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: #b45309;
+  background: linear-gradient(to top, rgba(255, 251, 235, 0.98), transparent);
+  pointer-events: none;
+}
+
+/* 페이지 구분선 — 장식만, 클릭 차단 금지 (z-index 음수) */
+.pol-lex-page-break-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  z-index: 0;
+  user-select: none;
+}
+
+.pol-lex-page-break-guides * {
+  pointer-events: none !important;
+}
+
+.pol-lex-page-break {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+.pol-lex-page-break__gap {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8eaed;
+  border-top: 1px dashed #9ca3af;
+  border-bottom: 1px dashed #9ca3af;
+  box-sizing: border-box;
+}
+
+.pol-lex-page-break__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #e8eaed;
+  padding: 0 10px;
+  letter-spacing: 0.02em;
+}
+
+.pol-lex-page-break__label--only {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pol-lex-page-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2em;
+  padding: 3px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  user-select: none;
+}
+
+.pol-lexical-content-editable::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.pol-lexical-placeholder {
+  position: absolute;
+  top: 16px;
+  left: 44px;
+  color: #999;
+  font-size: 15px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pol-lexical-editor-root--disabled .pol-lexical-inner {
+  background: #fafafa;
+}
+
+.pol-lexical-editor-root--live-preview .pol-lexical-content-editable {
+  pointer-events: none;
+  user-select: none;
+  caret-color: transparent;
+}
+
+.pol-lexical-editor-root--live-preview .pol-lexical-content-editable:focus {
+  outline: none;
+}
+
+/* Lexical theme 클래스 (Playground와 유사한 타이포) */
+.pol-lex-paragraph {
+  /* margin 사이는 클릭해도 커서가 안 잡힘 → padding으로 줄 간격 */
+  margin: 0;
+  padding: 0 0 8px;
+  min-height: 1.5em;
+}
+
+/*
+ * 표·표 래퍼는 블록 요소라 text-align만으로는 페이지 가운데로 오지 않음 → margin auto
+ * (FORMAT_ELEMENT_COMMAND center/right/left)
+ */
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper,
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  ) {
+  width: max-content;
+  max-width: 100%;
+  overflow: visible !important;
+}
+
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align: center'],
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align:center'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align: center'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align:center'] {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 가운데 정렬 — table-layout:fixed 유지 (열 드래그 시 해당 열만 너비 변경) */
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align: center'] > .pol-lex-table,
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align:center'] > .pol-lex-table,
+.pol-lexical-content-editable
+  .pol-lex-table-wrap[style*='text-align: center']
+  .pol-lex-table-scroll-wrapper
+  > .pol-lex-table,
+.pol-lexical-content-editable
+  .pol-lex-table-wrap[style*='text-align:center']
+  .pol-lex-table-scroll-wrapper
+  > .pol-lex-table {
+  table-layout: fixed;
+  width: max-content;
+  max-width: 100%;
+}
+
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align: right'],
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align:right'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align: right'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align:right'] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align: left'],
+.pol-lexical-content-editable .pol-lex-table-scroll-wrapper[style*='text-align:left'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align: left'],
+.pol-lexical-content-editable
+  .pol-lex-table-wrap:not(.pol-lex-table-wrap--inline):not(.pol-lex-table-wrap--float-left):not(
+    .pol-lex-table-wrap--float-right
+  )[style*='text-align:left'] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.pol-lex-quote {
+  margin: 8px 0;
+  padding-left: 14px;
+  border-left: 4px solid #ccc;
+  color: #555;
+}
+
+.pol-lex-h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.6em 0 0.35em;
+}
+.pol-lex-h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.6em 0 0.35em;
+}
+.pol-lex-h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0.55em 0 0.3em;
+}
+
+.pol-lex-list-ol,
+.pol-lex-list-ul {
+  padding-left: 1.5rem;
+  margin: 0.4em 0;
+}
+
+.pol-lex-link {
+  color: var(--lex-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pol-lex-text-bold {
+  font-weight: 700;
+}
+.pol-lex-text-italic {
+  font-style: italic;
+}
+.pol-lex-text-underline {
+  text-decoration: underline;
+}
+.pol-lex-text-strikethrough {
+  text-decoration: line-through;
+}
+.pol-lex-text-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.pol-lex-code {
+  display: block;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+/* 열 레이아웃 — A4 본문( content-editable ) 안 100% 폭 */
+.pol-lexical-content-editable .pol-lex-layout-container,
+.pol-lex-layout-container {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  grid-auto-flow: row;
+  align-items: start;
+}
+
+.pol-lex-page-layout--a4 .pol-lexical-content-editable .pol-lex-layout-container {
+  width: 100%;
+  max-width: var(--pol-page-content-width, 100%);
+}
+
+/* 로고 + 가운데 양식 제목 (업무 처리 요청서 상단) */
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] {
+  gap: 0;
+  margin: 8px 0 16px;
+  align-items: center;
+  transition: grid-template-columns 0.12s ease-out;
+  position: relative;
+  font-size: inherit;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'].pol-lex-logo-title-header--selected {
+  outline: 2px solid rgba(234, 88, 12, 0.45);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] > .pol-lex-layout-item:first-child {
+  min-width: 0;
+  justify-self: start;
+  overflow: visible;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] > .pol-lex-layout-item:nth-child(2) {
+  min-width: 0;
+  /* layout-item 기본 overflow-x:hidden → overflow-y가 auto로 계산되어 제목에 스크롤바 노출 */
+  overflow: visible;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] > .pol-lex-layout-item:last-child {
+  min-width: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] .pol-lex-layout-item:first-child .pol-lex-paragraph {
+  margin: 0;
+  padding: 0;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] .pol-lex-layout-item:nth-child(2) .pol-lex-paragraph {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  overflow: visible;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header']
+  .pol-lex-layout-item:nth-child(2)
+  .pol-lex-paragraph
+  span[style] {
+  overflow: visible;
+}
+
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] .pol-lex-inline-image-wrap,
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] .pol-lex-inline-image-control,
+.pol-lex-layout-container[data-pol-layout='logo-title-header'] .pol-lex-inline-image {
+  margin: 0;
+  width: fit-content;
+  max-width: none;
+}
+
+.pol-lex-page-layout--a4 .pol-lexical-content-editable
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  .pol-lex-inline-image-wrap,
+.pol-lex-page-layout--a4 .pol-lexical-content-editable
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  img.pol-lex-inline-image {
+  max-width: none;
+}
+
+/* HTML 스니펫(table) 형태 로고+제목 — 셀 스크롤 방지 */
+table[data-form-snippet='logo-title-header'] td {
+  overflow: visible;
+}
+
+/* 미리보기·기안·조회 — 로고+제목 레이아웃 편집용 테두리/여백 제거 */
+.pol-lexical-editor-root--draft
+  .pol-lex-layout-container[data-pol-layout='logo-title-header'],
+.pol-lexical-editor-root--disabled
+  .pol-lex-layout-container[data-pol-layout='logo-title-header'] {
+  margin: 8px 0 16px;
+  gap: 0;
+}
+
+.pol-lexical-editor-root--draft
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  > .pol-lex-layout-item,
+.pol-lexical-editor-root--disabled
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  > .pol-lex-layout-item {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.pol-lexical-editor-root--draft
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  > .pol-lex-layout-item:last-child,
+.pol-lexical-editor-root--disabled
+  .pol-lex-layout-container[data-pol-layout='logo-title-header']
+  > .pol-lex-layout-item:last-child {
+  visibility: hidden;
+  overflow: visible;
+  padding: 0;
+  min-height: 0;
+  scrollbar-width: none;
+}
+
+.pol-lexical-editor-root--draft
+  .pol-lex-layout-container[data-pol-layout='logo-title-header'].pol-lex-logo-title-header--selected,
+.pol-lexical-editor-root--disabled
+  .pol-lex-layout-container[data-pol-layout='logo-title-header'].pol-lex-logo-title-header--selected {
+  outline: none;
+}
+
+.pol-lex-page-layout--a4 .pol-lexical-content-editable .pol-lex-table-scroll-wrapper,
+.pol-lex-page-layout--a4 .pol-lexical-content-editable .pol-lex-table-wrap,
+.pol-lex-page-layout--a4 .pol-lexical-content-editable .pol-lex-inline-image-wrap,
+.pol-lex-page-layout--a4 .pol-lexical-content-editable img {
+  max-width: var(--pol-page-content-width, 100%);
+}
+
+/* 2열 레이아웃 — 글/결재 영역 경계 드래그 */
+.pol-lex-layout-resize-gutter {
+  position: absolute;
+  z-index: 40;
+  touch-action: none;
+  cursor: col-resize;
+  background: transparent;
+  border-radius: 4px;
+  /* 기본은 클릭 통과 — 호버 시에만 드래그 영역 활성 */
+  pointer-events: none;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.pol-lex-layout-resize-gutter:hover,
+.pol-lex-layout-resize-gutter.is-dragging {
+  pointer-events: auto;
+}
+
+.pol-lex-layout-resize-gutter--injected {
+  top: 0;
+  z-index: 135;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pol-lex-layout-resize-gutter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: 8%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: #76b6ff;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.pol-lex-layout-resize-gutter--injected::after {
+  opacity: 0.35;
+}
+
+.pol-lex-layout-resize-gutter:hover::after,
+.pol-lex-layout-resize-gutter.is-dragging::after {
+  opacity: 1;
+}
+
+.pol-lex-layout-resize-gutter.is-dragging {
+  background: rgba(118, 182, 255, 0.18);
+}
+
+.pol-lex-layout-item {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  border: 1px dashed #e5e7eb;
+  border-radius: 4px;
+  padding: 4px 6px;
+  background: #fff;
+}
+
+/* 레이아웃 열 안 표 — max-content 확장·가로 스크롤 방지 */
+.pol-lex-layout-item .pol-lex-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+.pol-lex-layout-item .pol-lex-table-scroll-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  overflow: visible !important;
+}
+
+.pol-lex-layout-item .pol-lex-table-wrap .pol-lex-table-scroll-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.pol-lex-layout-item .pol-lex-table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+.pol-lex-layout-container--resizing {
+  user-select: none;
+}
+
+.pol-lex-layout-container[data-pol-layout-block] {
+  position: relative;
+}
+
+table[data-form-snippet='meta-approval-split'] {
+  position: relative;
+}
+
+.pol-lex-layout-container--resizing,
+.pol-lex-layout-container--resizing .pol-lex-layout-item {
+  transition: none !important;
+}
+
+.pol-lex-layout-item:focus-within {
+  border-color: #93c5fd;
+  background: #fff;
+}
+
+/* 미리보기·기안 — 2열 등 레이아웃 편집용 점선 테두리 제거 */
+.pol-lexical-editor-root--draft .pol-lex-layout-item,
+.pol-lexical-editor-root--disabled .pol-lex-layout-item {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-layout-item:focus-within,
+.pol-lexical-editor-root--disabled .pol-lex-layout-item:focus-within {
+  border: none;
+  background: transparent;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-layout-resize-gutter,
+.pol-lexical-editor-root--disabled .pol-lex-layout-resize-gutter {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.pol-lex-layout-trigger {
+  min-width: 3.2em;
+  font-weight: 600;
+}
+
+.pol-lex-layout-item .pol-lex-table-scroll-wrapper {
+  margin: 4px 0;
+}
+
+/* 한 줄에 여러 표 (flex 행) */
+.pol-lex-table-flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 8px 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pol-lex-table-flex-row > .pol-lex-table-wrap--inline {
+  flex: 0 1 auto;
+  margin: 0;
+  max-width: calc(50% - 6px);
+}
+
+.pol-lex-table-flex-row > .pol-lex-table-wrap {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: calc(50% - 6px);
+}
+
+.pol-lex-table-flex-row > .pol-lex-table-wrap .pol-lex-table-scroll-wrapper,
+.pol-lex-table-flex-row > .pol-lex-table-wrap .pol-template-approval-line-field-host {
+  max-width: 100%;
+}
+
+/* 문서정보 표 + 결재선 — 한 줄 헤더 (업무처리요청서 상단) */
+.pol-lex-table-flex-row--doc-header,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine) {
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: 100%;
+  margin: 0 0 8px;
+  box-sizing: border-box;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-table-flex-row--doc-header,
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine) {
+  align-items: stretch;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-table-flex-row--doc-header > .pol-lex-table-wrap,
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  > .pol-lex-table-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row--doc-header
+  .pol-lex-table-scroll-wrapper,
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row--doc-header
+  .pol-template-approval-line-field-host,
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-lex-table-scroll-wrapper,
+.pol-lexical-editor-root--draft
+  .pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-template-approval-line-field-host {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+.pol-lex-table-flex-row--doc-header > .pol-lex-table-wrap--inline,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  > .pol-lex-table-wrap--inline {
+  margin: 0;
+  vertical-align: top;
+}
+
+.pol-lex-table-flex-row--doc-header > .pol-lex-table-wrap:first-child,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  > .pol-lex-table-wrap:first-child {
+  flex: 1 1 58%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  border-right: 1px solid #bbb;
+  box-sizing: border-box;
+}
+
+.pol-lex-table-flex-row--doc-header > .pol-lex-table-wrap:last-child,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  > .pol-lex-table-wrap:last-child {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pol-lex-table-flex-row--doc-header .pol-lex-table-scroll-wrapper,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-lex-table-scroll-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+.pol-lex-table-flex-row--doc-header .pol-template-approval-line-field-host,
+.pol-lex-table-flex-row--doc-header .pol-template-field--approvalLine,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-template-approval-line-field-host,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-template-field--approvalLine {
+  margin: 0;
+  display: block;
+}
+
+.pol-lex-table-flex-row--doc-header .pol-lex-table,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-lex-table {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pol-lex-table-flex-row--doc-header .pol-template-approval-line-table,
+.pol-lex-table-flex-row:has(.pol-lex-table):has(.pol-template-field--approvalLine)
+  .pol-template-approval-line-table {
+  margin: 0;
+}
+
+/* 표 플로트·인라인 — 글 사이·한 줄에 여러 표 */
+.pol-lex-table-wrap {
+  max-width: 100%;
+}
+
+.pol-lex-table-wrap .pol-lex-table-scroll-wrapper {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  width: max-content;
+}
+
+.pol-lex-table-wrap--inline {
+  display: inline-block;
+  vertical-align: top;
+  margin: 4px 12px 8px 0;
+  max-width: calc(50% - 8px);
+  width: max-content;
+}
+
+.pol-lex-table-wrap--inline .pol-lex-table-scroll-wrapper {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.pol-lex-table-wrap--inline .pol-lex-table {
+  margin: 0;
+}
+
+.pol-lex-table-wrap--float-left {
+  float: left;
+  clear: left;
+  margin: 0 16px 10px 0;
+  max-width: min(55%, 100%);
+}
+
+.pol-lex-table-wrap--float-right {
+  float: right;
+  clear: right;
+  margin: 0 0 10px 16px;
+  max-width: min(55%, 100%);
+}
+
+.pol-lex-table-wrap--float-right:has(.pol-template-field--approvalLine),
+.pol-lex-table-wrap--float-right:has(.pol-template-approval-line-field-host) {
+  max-width: min(72%, 100%);
+}
+
+.pol-lex-table-wrap--float-left:has(.pol-lex-table),
+.pol-lex-table-wrap--float-right:has(.pol-lex-table) {
+  max-width: min(55%, 100%);
+}
+
+/* float 좌우 배치 후 줄바꿈 */
+.pol-lexical-content-editable > .pol-lex-table-wrap--float-left::after,
+.pol-lexical-content-editable > .pol-lex-table-wrap--float-right::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.pol-lex-table {
+  border-collapse: collapse;
+  width: max-content;
+  max-width: 100%;
+  margin: 8px 0;
+  table-layout: fixed;
+}
+.pol-lex-table-row {
+  height: auto;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell,
+tr[data-pol-row-height-manual='1'] > td,
+tr[data-pol-row-height-manual='1'] > th {
+  overflow: hidden;
+}
+
+tr[data-pol-row-height-compact='1'] > .pol-lex-table-cell,
+tr[data-pol-row-height-compact='1'] > td,
+tr[data-pol-row-height-compact='1'] > th {
+  line-height: 1;
+}
+
+tr[data-pol-row-height-compact='1'] > .pol-lex-table-cell .pol-lex-paragraph,
+tr[data-pol-row-height-compact='1'] > td .pol-lex-paragraph,
+tr[data-pol-row-height-compact='1'] > th .pol-lex-paragraph {
+  padding: 0;
+  line-height: 1;
+  min-height: 0;
+}
+
+.pol-lex-table-cell {
+  border: 1px solid #bbb;
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: start;
+  min-width: 24px;
+  min-height: 0;
+  height: 1px;
+  line-height: 1.35;
+  box-sizing: border-box;
+  position: relative;
+  outline: none;
+  overflow: visible;
+}
+
+.pol-lex-table-cell .pol-lex-paragraph {
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* 기안 — 빈 표 셀도 클릭·이미지 삽입 대상이 되도록 최소 히트 영역 확보 */
+.pol-lexical-editor-root--draft .pol-lex-table-cell > .pol-lex-paragraph:only-child,
+.pol-lexical-editor-root--draft td > .pol-lex-paragraph:only-child,
+.pol-lexical-editor-root--draft th > .pol-lex-paragraph:only-child {
+  min-height: 1.35em;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-table-cell,
+.pol-lexical-editor-root--draft table td,
+.pol-lexical-editor-root--draft table th {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pol-lex-table-cell .pol-lex-paragraph:has(.pol-lex-inline-image-wrap) {
+  line-height: 0;
+  width: 100%;
+}
+
+.pol-lex-image {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.pol-lex-table-cell .pol-lex-image {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  margin: 0;
+}
+
+.pol-lex-table-cell > * {
+  overflow: inherit;
+}
+
+.pol-lex-table-cell-header:not([style*='background-color']) {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.pol-lex-table-cell-header[style*='background-color'] {
+  font-weight: 600;
+}
+
+.pol-lex-table-cell--border-solid {
+  border: 1px solid #bbb;
+}
+
+.pol-lex-table-cell--border-dashed {
+  border: 1px dashed #bbb;
+}
+
+.pol-lex-table-cell--border-none {
+  border: 1px solid transparent;
+}
+
+/* 다중 셀 선택 하이라이트 (Lexical Playground) */
+.pol-lex-table-selection *::selection {
+  background-color: transparent;
+}
+
+.pol-lex-table.disable-selection,
+.pol-lex-table.disable-selection * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pol-lex-table-selected {
+  outline: 2px solid #3b82f6;
+}
+
+.pol-lex-table-cell-selected {
+  caret-color: transparent;
+}
+
+.pol-lex-table-cell-selected::after {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(59, 130, 246, 0.22);
+  mix-blend-mode: multiply;
+  content: '';
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 셀 삭제(병합 불가 시) — 점선 영역 */
+.pol-lex-table-cell--deleted {
+  background: #fff !important;
+  border: 2px dashed #ef4444 !important;
+  box-shadow: none;
+  min-height: 16px;
+  padding: 2px 4px !important;
+  vertical-align: middle;
+}
+
+.pol-lex-table-cell--deleted.pol-lex-table-cell-selected::after {
+  display: none;
+}
+
+/* 표 셀 안 중첩 표 — 부모 셀 너비 안에 맞춤 (미리보기·기안 포함) */
+.pol-lexical-content-editable .pol-lex-table-cell:has(.pol-lex-table-scroll-wrapper) {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table-scroll-wrapper {
+  margin: 4px 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.pol-lexical-content-editable
+  .pol-lex-table-cell
+  .pol-lex-table-scroll-wrapper
+  > .pol-lex-table,
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-size: 13px;
+  pointer-events: auto;
+  table-layout: fixed;
+}
+
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-lex-table-cell {
+  padding: 3px 6px;
+  min-width: 0;
+  min-height: 22px;
+  font-size: 13px;
+  overflow: hidden;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.pol-lexical-content-editable
+  .pol-lex-table-cell
+  .pol-lex-table
+  .pol-lex-table-cell
+  .pol-lex-paragraph {
+  min-height: 1em;
+}
+
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-lex-table-cell-header {
+  font-size: 13px;
+}
+
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-template-field,
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-template-input-field-host,
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-template-checkbox-field-host,
+.pol-lexical-content-editable .pol-lex-table-cell .pol-lex-table .pol-template-radio-field-host {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pol-lex-inline-image-wrap {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px 0;
+  vertical-align: top;
+}
+
+.pol-lex-inline-image-wrap.align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.pol-lex-inline-image-wrap.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pol-lex-inline-image-wrap.align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.pol-lex-inline-image-wrap.is-dragging {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.pol-lex-inline-image-align-bar {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  z-index: 130;
+  display: flex;
+  gap: 2px;
+  transform: translateX(-50%);
+  padding: 2px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+}
+
+.pol-lex-inline-image-align-btn {
+  min-width: 36px;
+  height: 22px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #374151;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pol-lex-inline-image-align-btn:hover {
+  background: #f3f4f6;
+}
+
+.pol-lex-inline-image-align-btn.is-active {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.pol-lex-table-cell:has(.pol-lex-inline-image-wrap) {
+  overflow: hidden;
+  vertical-align: top;
+}
+
+/* 선택·호버·리사이즈 중에는 이동/리사이즈 UI가 잘리지 않도록 */
+.pol-lex-table-cell:has(.pol-lex-inline-image-wrap.is-selected),
+.pol-lex-table-cell:has(.pol-lex-inline-image-wrap:hover) {
+  overflow: visible;
+  z-index: 5;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap {
+  margin: 0;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 0;
+  box-sizing: border-box;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap.align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap.align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-control {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  line-height: 0;
+  box-sizing: border-box;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* 양식에서 지정한 픽셀 크기 — 기안/미리보기에서도 유지 */
+.pol-lex-table-cell .pol-lex-inline-image[data-pol-image-user-sized='1'],
+.pol-lex-inline-image[data-pol-image-user-sized='1'] {
+  max-width: none;
+  max-height: none;
+}
+
+.pol-lex-inline-image-wrap.is-selected .pol-lex-inline-image {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap:hover .pol-lex-inline-image,
+.pol-lex-table-cell .pol-lex-inline-image-wrap.is-selected .pol-lex-inline-image {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+.pol-lex-inline-image-wrap.can-drag,
+.pol-lex-inline-image-wrap.can-drag-cell {
+  cursor: grab;
+}
+
+.pol-lex-inline-image-wrap.can-drag:active,
+.pol-lex-inline-image-wrap.can-drag-cell:active {
+  cursor: grabbing;
+}
+
+.pol-lex-inline-image-control {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.pol-lex-inline-image {
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+.pol-lex-image .pol-lex-inline-image-wrap {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pol-lexical-editor-root--draft
+  .pol-lex-inline-image-drag-handle,
+.pol-lexical-editor-root--draft .pol-lex-inline-image-align-bar,
+.pol-lexical-editor-root--draft .pol-lex-inline-image-draft-remove,
+.pol-lexical-editor-root--draft .pol-lex-image-resizer,
+.pol-lexical-editor-root--disabled .pol-lex-inline-image-drag-handle,
+.pol-lexical-editor-root--disabled .pol-lex-inline-image-align-bar,
+.pol-lexical-editor-root--disabled .pol-lex-image-resizer,
+.pol-lexical-editor-root--template-preview .pol-lex-inline-image-drag-handle,
+.pol-lexical-editor-root--template-preview .pol-lex-inline-image-draft-remove,
+.pol-lexical-editor-root--template-preview .pol-lex-inline-image-align-bar,
+.pol-lexical-editor-root--template-preview .pol-lex-image-resizer {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.pol-lexical-editor-root--draft .pol-lex-inline-image-wrap.is-selected .pol-lex-inline-image,
+.pol-lexical-editor-root--disabled .pol-lex-inline-image-wrap.is-selected .pol-lex-inline-image {
+  outline: none;
+}
+
+.pol-lex-table-cell--draft-image-active,
+td.pol-lex-table-cell--draft-image-active {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.35);
+  z-index: 1;
+}
+
+.pol-lexical-editor-root:not(.pol-lexical-editor-root--draft):not(.pol-lexical-editor-root--disabled)
+  .pol-lex-table-cell--field-insert-active,
+.pol-lexical-editor-root:not(.pol-lexical-editor-root--draft):not(.pol-lexical-editor-root--disabled)
+  td.pol-lex-table-cell--field-insert-active {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.pol-template-approval-line-table td.pol-template-approval-line-cell--field-insert-active {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.pol-template-embedded-field-host {
+  width: 100%;
+  min-width: 0;
+}
+
+.pol-template-embedded-field-host .pol-template-input,
+.pol-template-embedded-field-host .pol-template-embedded-content-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pol-template-embedded-content-input {
+  min-height: 48px;
+  resize: vertical;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+}
+
+.pol-template-embedded-checkbox-group,
+.pol-template-embedded-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.pol-template-embedded-auto-value {
+  display: inline-block;
+  width: 100%;
+}
+
+.pol-draft-table-cell-image-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgba(32, 33, 36, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.pol-draft-table-cell-image-toolbar button {
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.pol-draft-table-cell-image-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pol-draft-table-cell-image-toolbar button.is-danger {
+  background: rgba(220, 38, 38, 0.85);
+}
+
+.pol-lexical-editor-root--draft .pol-lex-inline-image-wrap.in-table .pol-lex-inline-image-draft-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 4;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #fff;
+  background: rgba(220, 38, 38, 0.9);
+  cursor: pointer;
+}
+
+.pol-lex-inline-image-drag-handle {
+  position: absolute;
+  /* 우측 상단 리사이즈 핸들과 겹치지 않게 좌측 상단 */
+  top: 2px;
+  left: 2px;
+  right: auto;
+  /* 선택 시 .pol-lex-inline-image-control(z-index:120) 위에 보이도록 */
+  z-index: 130;
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.92);
+  color: #fff;
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.pol-lex-inline-image-drag-handle:active {
+  cursor: grabbing;
+}
+
+.pol-lex-inline-image-drag-handle--draft {
+  top: 4px;
+  right: auto;
+  left: 4px;
+}
+
+.pol-lex-inline-image-wrap.is-dragging {
+  opacity: 0.5;
+}
+
+.pol-lex-table-cell-image-drop-target {
+  box-shadow: inset 0 0 0 2px #3b82f6;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+.pol-lex-inline-image-drop-target {
+  outline: 2px dashed #3b82f6;
+  outline-offset: 2px;
+  background-color: rgba(59, 130, 246, 0.06);
+}
+
+/* 이미지 리사이저 (Playground ImageResizer) */
+.pol-lex-image-resizer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 120;
+}
+
+.pol-lex-inline-image-control.pol-lex-image-resizer--active,
+.pol-lex-inline-image-control:has(.pol-lex-image-resizer--active) {
+  user-select: none;
+}
+
+.pol-lex-inline-image-control:has(.pol-lex-image-resizer--active) .pol-lex-inline-image {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.pol-lex-image-resizer__handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #3b82f6;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  box-sizing: border-box;
+  z-index: 121;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* 표 안 이미지는 핸들을 더 크게 — 작은 썸네일에서도 잡기 쉽게 */
+.pol-lex-table-cell .pol-lex-image-resizer__handle {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+.pol-lex-image-resizer__n {
+  top: -6px;
+  left: 50%;
+  margin-left: -6px;
+  cursor: ns-resize;
+}
+
+.pol-lex-image-resizer__ne {
+  top: -6px;
+  right: -6px;
+  cursor: nesw-resize;
+}
+
+.pol-lex-image-resizer__e {
+  top: 50%;
+  right: -6px;
+  margin-top: -6px;
+  cursor: ew-resize;
+}
+
+.pol-lex-image-resizer__se {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+
+.pol-lex-image-resizer__s {
+  bottom: -6px;
+  left: 50%;
+  margin-left: -6px;
+  cursor: ns-resize;
+}
+
+.pol-lex-image-resizer__sw {
+  bottom: -6px;
+  left: -6px;
+  cursor: nesw-resize;
+}
+
+.pol-lex-image-resizer__w {
+  top: 50%;
+  left: -6px;
+  margin-top: -6px;
+  cursor: ew-resize;
+}
+
+.pol-lex-image-resizer__nw {
+  top: -6px;
+  left: -6px;
+  cursor: nwse-resize;
+}
+
+/* 표 안: overflow에 잘리지 않도록 핸들을 이미지 안쪽에 둠 */
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__n {
+  top: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__ne {
+  top: 0;
+  right: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__e {
+  right: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__se {
+  right: 0;
+  bottom: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__s {
+  bottom: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__sw {
+  bottom: 0;
+  left: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__w {
+  left: 0;
+}
+.pol-lex-image-resizer--inset .pol-lex-image-resizer__nw {
+  top: 0;
+  left: 0;
+}
+
+.pol-lex-table-cell .pol-lex-inline-image-wrap.is-selected,
+.pol-lex-table-cell .pol-lex-inline-image-wrap.is-selected .pol-lex-inline-image-control {
+  position: relative;
+  z-index: 120;
+  max-width: 100%;
+}
+
+.pol-lex-hr {
+  display: block;
+  width: 100%;
+  border: none;
+  border-top: 1px solid #000;
+  margin: 12px 0;
+  padding: 0;
+  height: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.pol-lex-hr--double {
+  height: 7px;
+  border: none;
+  background:
+    linear-gradient(#000, #000) 0 0 / 100% 1px no-repeat,
+    linear-gradient(#000, #000) 0 100% / 100% 1px no-repeat;
+}
+
+.pol-lex-hr-insert-menu {
+  min-width: 200px;
+}
+
+.pol-lex-hr-menu-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pol-lex-hr-menu-label {
+  flex-shrink: 0;
+}
+
+.pol-lex-hr-menu-preview {
+  display: block;
+  flex: 1;
+  min-width: 72px;
+  max-width: 120px;
+  height: 0;
+  border: none;
+  border-top: 1px solid #333;
+}
+
+.pol-lex-hr-menu-preview--double {
+  height: 5px;
+  border: none;
+  background:
+    linear-gradient(#333, #333) 0 0 / 100% 1px no-repeat,
+    linear-gradient(#333, #333) 0 100% / 100% 1px no-repeat;
+}
+
+.pol-lex-mark {
+  background: rgba(255, 230, 0, 0.35);
+  border-bottom: 2px solid rgba(255, 200, 0, 0.8);
+}
+
+/* DraggableBlock (Playground 왼쪽 + / 드래그 핸들) */
+.pol-lex-draggable-menu.draggable-block-menu {
+  border-radius: 6px;
+  padding: 2px 3px;
+  cursor: grab;
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  z-index: 25;
+  pointer-events: none;
+  transition:
+    transform 140ms ease-in-out,
+    opacity 160ms ease-in-out;
+}
+
+.pol-lex-draggable-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.pol-lex-draggable-plus:hover {
+  background: #e5e7eb;
+}
+
+.pol-lex-draggable-grip.icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.45;
+  cursor: grab;
+  pointer-events: auto;
+  background: repeating-linear-gradient(
+    #888 0 2px,
+    transparent 2px 4px
+  );
+  background-size: 4px 4px;
+  background-repeat: repeat;
+  border-radius: 2px;
+}
+
+.pol-lex-draggable-menu:active {
+  cursor: grabbing;
+}
+
+.pol-lex-draggable-target-line.draggable-block-target-line {
+  pointer-events: none;
+  background: #38bdf8;
+  height: 4px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+  border-radius: 2px;
+}
+
+/* 표 드래그 — 왼쪽/오른쪽 나란히 놓기 */
+.pol-lex-table-drop-indicator {
+  width: 4px;
+  border-radius: 2px;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+.pol-lex-table-drop-indicator--left,
+.pol-lex-table-drop-indicator--right,
+.pol-lex-table-drop-indicator--row {
+  animation: pol-lex-drop-pulse 0.9s ease-in-out infinite;
+}
+
+.pol-lex-table-drop-indicator--row {
+  height: 4px;
+  background: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes pol-lex-drop-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pol-lex-draggable-picker {
+  min-width: 240px;
+  max-width: 300px;
+  max-height: min(70vh, 380px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.pol-lex-draggable-picker__search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  outline: none;
+  font-size: 14px;
+}
+
+.pol-lex-draggable-picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pol-lex-draggable-picker__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #222;
+}
+
+.pol-lex-draggable-picker__item:hover,
+.pol-lex-draggable-picker__item.is-selected {
+  background: #eff6ff;
+}
+
+.pol-lex-draggable-picker__foot {
+  margin: 0;
+  padding: 8px 12px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #777;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Excalidraw 임베드(HTML 삽입 시) */
+.pol-lex-excal-block {
+  margin: 10px 0;
+}
+.pol-lex-excal-toolbar {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.pol-lex-excal-iframe {
+  display: block;
+  width: 100%;
+  min-height: 360px;
+  background: #fafafa;
+}
+.pol-lex-excal-fallback {
+  margin: 8px 0;
+}
+
+/* 관리자 > 결재 양식 · 기안 작성: 편집·미리보기 A4(210mm) 고정 폭 */
+.approval-form-editor-page .pol-lexical-editor-root,
+.draft-document-canvas .pol-lexical-editor-root {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.approval-form-editor-page .pol-lexical-toolbar,
+.draft-document-canvas .pol-lexical-toolbar {
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+.approval-form-editor-page
+  .pol-lexical-inner.pol-lex-page-layout:not(.pol-lex-page-layout--pageless),
+.draft-document-canvas
+  .pol-lexical-inner.pol-lex-page-layout:not(.pol-lex-page-layout--pageless),
+.approval-form-preview-modal
+  .pol-lexical-inner.pol-lex-page-layout:not(.pol-lex-page-layout--pageless) {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 0;
+  padding: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  background: #e8eaed;
+}
+
+.approval-form-editor-page .pol-lex-page-fit-host,
+.draft-document-canvas .pol-lex-page-fit-host,
+.approval-form-preview-modal .pol-lex-page-fit-host {
+  width: var(--pol-page-width) !important;
+  height: auto !important;
+  max-width: none;
+  overflow: visible;
+}
+
+.approval-form-editor-page .pol-lex-page-fit-scaler,
+.draft-document-canvas .pol-lex-page-fit-scaler,
+.approval-form-preview-modal .pol-lex-page-fit-scaler {
+  width: var(--pol-page-width) !important;
+  zoom: 1 !important;
+}
+
+.approval-form-editor-page .pol-lex-page-fit-scaler > .pol-lex-page-canvas,
+.approval-form-editor-page
+  .pol-lex-page-layout:not(.pol-lex-page-layout--pageless)
+  .pol-lex-page-canvas,
+.draft-document-canvas .pol-lex-page-fit-scaler > .pol-lex-page-canvas,
+.draft-document-canvas
+  .pol-lex-page-layout:not(.pol-lex-page-layout--pageless)
+  .pol-lex-page-canvas,
+.approval-form-preview-modal .pol-lex-page-fit-scaler > .pol-lex-page-canvas,
+.approval-form-preview-modal
+  .pol-lex-page-layout:not(.pol-lex-page-layout--pageless)
+  .pol-lex-page-canvas {
+  width: var(--pol-page-width) !important;
+  min-height: var(--pol-page-min-height);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.approval-form-editor-page .pol-lex-page-canvas--paginated .pol-lexical-content-editable,
+.draft-document-canvas .pol-lex-page-canvas--paginated .pol-lexical-content-editable {
+  /* 빈 A4 1122px 강제 높이 → 위·아래 클릭 dead zone 방지 */
+  min-height: auto;
+}
+
+.approval-form-editor-page .editor-workspace,
+.draft-document-canvas {
+  min-height: 0;
+}
+
+.approval-form-editor-page .editor-workspace .pol-lexical-editor-root,
+.draft-document-canvas .pol-lexical-editor-root,
+.approval-form-preview-modal .pol-lexical-editor-root {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.approval-form-preview-modal .approval-form-preview-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.approval-form-preview-modal__body {
+  overflow: hidden;
+  background: #e8eaed;
+}
+
+/* 양식 기본항목 — 체크박스 (contenteditable 내부 클릭 가능) */
+.pol-template-field--checkbox,
+[data-template-field-type='checkbox'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+
+.pol-template-checkbox-field-host {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.pol-template-field-label {
+  flex: 0 0 auto;
+  margin-right: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pol-template-field-label strong {
+  font-weight: 600;
+}
+
+.pol-template-field-checkbox {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  vertical-align: middle;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.pol-template-checkbox-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  font-weight: 400;
+}
+
+.pol-template-checkbox-input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  accent-color: #2563eb;
+}
+
+.pol-template-checkbox-label {
+  line-height: 1.4;
+}
+
+/* 양식 기본항목 — 단일선택(라디오) */
+.pol-template-field--radio,
+[data-template-field-type='radio'] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.pol-template-radio-field-host {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.pol-template-field-radio {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  vertical-align: middle;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.pol-template-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  font-weight: 400;
+}
+
+.pol-template-radio-input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  accent-color: #2563eb;
+}
+
+.pol-template-radio-label {
+  line-height: 1.4;
+}
+
+/* 양식 기본항목 — 제목·본문·드롭박스 */
+.pol-template-input-field-host,
+.pol-template-auto-field-host {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.pol-template-input-field-host--inline {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  vertical-align: baseline;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pol-template-input-field-host--sized-block {
+  box-sizing: border-box;
+}
+
+.pol-template-field-host--inline,
+.pol-template-checkbox-field-host.pol-template-field-host--inline,
+.pol-template-radio-field-host.pol-template-field-host--inline,
+.pol-template-auto-field-host.pol-template-field-host--inline {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  vertical-align: baseline;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pol-template-field-host--sized-block,
+.pol-template-checkbox-field-host.pol-template-field-host--sized-block,
+.pol-template-radio-field-host.pol-template-field-host--sized-block,
+.pol-template-auto-field-host.pol-template-field-host--sized-block {
+  box-sizing: border-box;
+}
+
+.pol-template-field--inline-placement.pol-template-field--checkbox,
+.pol-template-field--inline-placement.pol-template-field--radio {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 2px;
+  gap: 4px 8px;
+}
+
+.pol-template-field--inline-placement .pol-template-auto-value {
+  display: inline-block;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-outline-variant, #cbd5e1);
+  border-radius: 4px;
+  background: var(--color-surface-container-low, #f8fafc);
+  box-sizing: border-box;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.pol-template-field--inline-placement {
+  margin: 0 2px;
+  vertical-align: baseline;
+}
+
+.pol-template-field-inline-placement {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  min-width: 0;
+}
+
+.pol-template-field-inline-placement .pol-template-field-textfield,
+.pol-template-field-inline-placement .pol-template-field-datefield,
+.pol-template-field-inline-placement .pol-template-field-timefield,
+.pol-template-field-inline-placement .pol-template-field-currency,
+.pol-template-field--block-layout .pol-template-field-textfield,
+.pol-template-field--block-layout .pol-template-field-datefield,
+.pol-template-field--block-layout .pol-template-field-timefield,
+.pol-template-field--block-layout .pol-template-field-currency {
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pol-template-field--block-layout .pol-template-field-stack,
+.pol-template-field--inline-placement .pol-template-field-inline-placement {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pol-template-field-inline-placement .pol-template-input,
+.pol-template-field-inline-placement input.pol-template-input {
+  min-height: 28px;
+  height: 28px;
+  padding: 2px 6px;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+/* 인라인 배치 — TextField/ComboBox 블록 래퍼가 줄 아래로 밀리지 않게 */
+.pol-template-field-inline-placement .pol-template-field-textfield,
+.pol-template-field-inline-placement .pol-template-field-combobox,
+.pol-template-field-inline-placement .pol-template-field-datefield,
+.pol-template-field-inline-placement .pol-template-field-timefield,
+.pol-template-field-inline-placement .pol-template-field-period,
+.pol-template-field-inline-placement .pol-template-field-currency {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.pol-template-field-inline-placement .pol-template-field-textfield > div,
+.pol-template-field-inline-placement .pol-template-field-combobox > div,
+.pol-template-field-inline-placement .pol-template-field-datefield > div,
+.pol-template-field-inline-placement .pol-template-field-timefield > div,
+.pol-template-field-inline-placement .pol-template-field-currency-input > div {
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+/* 본문 — 인라인 필드 줄 끝 br·빈 단락으로 생기는 여백 제거 */
+.pol-lexical-content-editable
+  .pol-lex-paragraph:has(
+    .pol-template-input-field-host--inline,
+    .pol-template-checkbox-field-host.pol-template-field-host--inline,
+    .pol-template-radio-field-host.pol-template-field-host--inline,
+    .pol-template-auto-field-host.pol-template-field-host--inline
+  )
+  > br:last-child {
+  display: none;
+  line-height: 0;
+  height: 0;
+}
+
+.pol-lexical-content-editable
+  .pol-lex-paragraph:has(
+    .pol-template-input-field-host--inline,
+    .pol-template-checkbox-field-host.pol-template-field-host--inline,
+    .pol-template-radio-field-host.pol-template-field-host--inline,
+    .pol-template-auto-field-host.pol-template-field-host--inline
+  )
+  + .pol-lex-paragraph:has(> br:only-child) {
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0;
+}
+
+.pol-template-field--block-layout {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.pol-template-field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pol-template-field-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.pol-template-field-label--inline {
+  margin-right: 0;
+}
+
+.pol-template-field--title,
+.pol-template-field--text,
+.pol-template-field--content,
+.pol-template-field--dropdown,
+.pol-template-field--date,
+.pol-template-field--time,
+.pol-template-field--period,
+.pol-template-field--currency,
+.pol-template-field--approvalLine,
+.pol-template-field--checkbox,
+.pol-template-field--radio,
+.pol-template-field--auto {
+  position: relative;
+  pointer-events: auto;
+}
+
+.pol-template-auto-value {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #334155;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pol-template-auto-value--design {
+  color: #64748b;
+  font-style: italic;
+  background: #f1f5f9;
+  border-style: dashed;
+}
+
+.pol-lexical-editor-root--draft .pol-template-auto-value {
+  background: #fff;
+  border-color: #d1d5db;
+  color: #111827;
+  font-style: normal;
+}
+
+
+.pol-lexical-editor-root:not(.pol-lexical-editor-root--draft):not(.pol-lexical-editor-root--disabled)
+  .pol-template-field--hover {
+  background: #e0f7fa;
+  outline: 1px solid #26a8c9;
+  outline-offset: -1px;
+  border-radius: 2px;
+}
+
+.pol-template-field-delete {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: #4b5563;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+.pol-template-field-delete:hover {
+  background: #374151;
+}
+
+.pol-template-field-delete__icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.pol-template-field--selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.pol-template-field--selectable {
+  cursor: pointer;
+}
+
+.pol-lexical-editor-root--draft .pol-template-field--selected {
+  outline: none;
+}
+
+.pol-template-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+  pointer-events: auto;
+}
+
+.pol-template-input--content {
+  min-height: 360px;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.pol-template-input--title,
+.pol-template-input--text,
+.pol-template-input--dropdown,
+.pol-template-input--date,
+.pol-template-input--time,
+.pol-template-input--currency,
+.pol-template-input--number,
+.pol-template-input--sum {
+  min-height: 36px;
+  padding: 6px 10px;
+}
+
+.pol-template-input--number,
+.pol-template-input--sum {
+  text-align: right;
+}
+
+.pol-template-field--sum .pol-template-input--sum {
+  background: var(--md-sys-color-surface-container-low, #f5f5f5);
+  color: var(--md-sys-color-on-surface, #1a1a1a);
+}
+
+.pol-template-field-datefield input[type='date'],
+.pol-template-field-timefield input[type='time'],
+.pol-template-input--date,
+.pol-template-input--time {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-right: 2rem;
+}
+
+.pol-template-field-datefield input[type='date']::-webkit-calendar-picker-indicator,
+.pol-template-field-timefield input[type='time']::-webkit-calendar-picker-indicator,
+.pol-template-input--date::-webkit-calendar-picker-indicator,
+.pol-template-input--time::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.pol-lex-table-cell .pol-template-field-datefield input[type='date'],
+.pol-lex-table-cell .pol-template-field-timefield input[type='time'],
+.pol-lex-table-cell .pol-template-input--date,
+.pol-lex-table-cell .pol-template-input--time {
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 2px 1.75rem 2px 6px;
+}
+
+.pol-template-field-currency {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 160px;
+  margin: 0;
+}
+
+.pol-template-field-currency-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+.pol-template-input--currency {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pol-template-currency-unit {
+  flex: 0 0 auto;
+  color: #555;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pol-template-input:read-only,
+.pol-template-input:disabled {
+  background: #fafafa;
+  color: #666;
+  cursor: default;
+}
+
+.pol-template-field-combobox,
+.pol-template-field-textfield,
+.pol-template-field-datefield,
+.pol-template-field-timefield {
+  flex: 1 1 200px;
+  min-width: 160px;
+  margin: 0;
+}
+
+.pol-template-field-datefield--period {
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+
+.pol-template-field-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.pol-template-field-period-sep {
+  flex: 0 0 auto;
+  color: #666;
+  font-weight: 500;
+  user-select: none;
+}
+
+.pol-template-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pol-template-input-with-icon .pol-template-input-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #888;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pol-template-input-with-icon .pol-template-input {
+  padding-left: 32px;
+}
+
+/* 표 셀 — 양식 필드가 셀 내용처럼 너비·높이에 맞게 늘어남 */
+.pol-lex-table-cell:has(
+    .pol-template-input-field-host,
+    .pol-template-checkbox-field-host,
+    .pol-template-radio-field-host,
+    .pol-template-auto-field-host
+  ) {
+  padding: 2px 4px;
+}
+
+.pol-lex-table-cell:has(
+    .pol-template-input-field-host,
+    .pol-template-checkbox-field-host,
+    .pol-template-radio-field-host,
+    .pol-template-auto-field-host
+  )
+  > .pol-lex-paragraph:has(> br:only-child) {
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0;
+}
+
+.pol-lex-table-cell .pol-template-input-field-host,
+.pol-lex-table-cell .pol-template-checkbox-field-host,
+.pol-lex-table-cell .pol-template-radio-field-host,
+.pol-lex-table-cell .pol-template-auto-field-host {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pol-lex-table-cell .pol-lex-paragraph:has(.pol-template-input-field-host) {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* 표 셀 — 날짜·시간 필드가 셀 안에 꽉 차도록 */
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-input-field-host,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-input-field-host,
+td:has(.pol-template-field--date) .pol-template-input-field-host,
+td:has(.pol-template-field--time) .pol-template-input-field-host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-field,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-field,
+td:has(.pol-template-field--date) .pol-template-field,
+td:has(.pol-template-field--time) .pol-template-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-field-inline:has(.pol-template-field-datefield),
+.pol-lex-table-cell .pol-template-field-inline:has(.pol-template-field-timefield),
+td .pol-template-field-inline:has(.pol-template-field-datefield),
+td .pol-template-field-inline:has(.pol-template-field-timefield) {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-field-datefield,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-field-timefield,
+td:has(.pol-template-field--date) .pol-template-field-datefield,
+td:has(.pol-template-field--time) .pol-template-field-timefield {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-field-datefield > div,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-field-timefield > div,
+td:has(.pol-template-field--date) .pol-template-field-datefield > div,
+td:has(.pol-template-field--time) .pol-template-field-timefield > div {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-field-datefield > div > .relative,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-field-timefield > div > .relative,
+td:has(.pol-template-field--date) .pol-template-field-datefield > div > .relative,
+td:has(.pol-template-field--time) .pol-template-field-timefield > div > .relative {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pol-lex-table-cell:has(.pol-template-field--date) .pol-template-input--date,
+.pol-lex-table-cell:has(.pol-template-field--time) .pol-template-input--time,
+td:has(.pol-template-field--date) .pol-template-input--date,
+td:has(.pol-template-field--time) .pol-template-input--time {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input-field-host,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-checkbox-field-host,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-radio-field-host,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-auto-field-host,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input-field-host,
+tr[data-pol-row-height-manual='1'] > td .pol-template-checkbox-field-host,
+tr[data-pol-row-height-manual='1'] > td .pol-template-radio-field-host,
+tr[data-pol-row-height-manual='1'] > td .pol-template-auto-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > .pol-lex-table-cell .pol-template-input-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > .pol-lex-table-cell .pol-template-checkbox-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > .pol-lex-table-cell .pol-template-radio-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > .pol-lex-table-cell .pol-template-auto-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > td .pol-template-input-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > td .pol-template-checkbox-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > td .pol-template-radio-field-host,
+tr[data-pol-row-height]:not([data-pol-row-height='']) > td .pol-template-auto-field-host {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-field {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field {
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-field-stack,
+.pol-lex-table-cell .pol-template-field-inline {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-stack,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-stack {
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-field-inline {
+  align-items: stretch;
+}
+
+.pol-lex-table-cell .pol-template-field-label--inline {
+  flex: 0 0 auto;
+}
+
+.pol-lex-table-cell .pol-template-field-combobox,
+.pol-lex-table-cell .pol-template-field-textfield,
+.pol-lex-table-cell .pol-template-field-currency,
+.pol-lex-table-cell .pol-template-field-sum,
+.pol-lex-table-cell .pol-template-field-datefield,
+.pol-lex-table-cell .pol-template-field-timefield {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-combobox,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-textfield:not(.pol-template-field-currency):not(.pol-template-field-sum),
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-datefield,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-timefield,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-combobox,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-textfield:not(.pol-template-field-currency):not(.pol-template-field-sum),
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-datefield,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-timefield {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-currency,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-currency,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-sum,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-sum {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.pol-lex-table-cell .pol-template-field-textfield > div,
+.pol-lex-table-cell .pol-template-field-datefield > div,
+.pol-lex-table-cell .pol-template-field-timefield > div,
+.pol-lex-table-cell .pol-template-field-currency-input > div {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-textfield > div,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-datefield > div,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-timefield > div,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-textfield > div,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-datefield > div,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-timefield > div,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-currency-input > div,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-currency-input > div {
+  height: 100%;
+}
+
+.pol-lex-table-cell .pol-template-field-currency-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pol-lex-table-cell .pol-template-currency-unit {
+  display: flex;
+  align-items: center;
+  padding-right: 2px;
+}
+
+.pol-lex-table-cell .pol-template-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--title,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--text,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--currency,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--number,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--sum,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--date,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--time,
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--dropdown,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--title,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--text,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--currency,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--number,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--sum,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--date,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--time,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--dropdown {
+  height: 100%;
+  min-height: 20px;
+}
+
+.pol-lex-table-cell .pol-template-field--auto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-auto-value {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-auto-value,
+tr[data-pol-row-height-manual='1'] > td .pol-template-auto-value {
+  height: 100%;
+  min-height: 0;
+}
+
+.pol-lex-table-cell .pol-template-field-combobox select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-field-combobox select,
+tr[data-pol-row-height-manual='1'] > td .pol-template-field-combobox select {
+  height: 100%;
+  min-height: 20px;
+}
+
+.pol-lex-table-cell .pol-template-input--content {
+  min-height: 200px;
+  resize: none;
+}
+
+.pol-lexical-editor-root--draft:not(.pol-lexical-editor-root--template-preview)
+  .pol-lex-table-cell
+  .pol-template-input--content,
+.pol-lexical-editor-root--draft:not(.pol-lexical-editor-root--template-preview)
+  td
+  .pol-template-input--content {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  flex: 0 0 auto;
+  resize: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.pol-lexical-editor-root--draft:not(.pol-lexical-editor-root--template-preview)
+  .pol-template-input--content {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  resize: none;
+}
+
+/* 미리보기 — 멀티텍스트는 문서 흐름으로 전체 표시 (textarea 잘림 방지) */
+.pol-lexical-editor-root--template-preview .pol-template-input--content-preview {
+  display: block;
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  resize: none;
+  box-sizing: border-box;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+
+.pol-lexical-editor-root--template-preview
+  .pol-lex-table-cell:has(.pol-template-input--content-preview),
+.pol-lexical-editor-root--template-preview
+  td:has(.pol-template-input--content-preview),
+.pol-lexical-editor-root--template-preview
+  th:has(.pol-template-input--content-preview) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pol-lexical-editor-root--template-preview
+  .pol-lex-table-cell
+  .pol-lex-paragraph:has(.pol-template-input--content-preview),
+.pol-lexical-editor-root--template-preview
+  td
+  .pol-lex-paragraph:has(.pol-template-input--content-preview) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pol-lexical-editor-root--template-preview .pol-template-input--content,
+.pol-lexical-editor-root--template-preview .pol-lex-table-cell .pol-template-input--content,
+.pol-lexical-editor-root--template-preview td .pol-template-input--content,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > .pol-lex-table-cell
+  .pol-template-input--content,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > td
+  .pol-template-input--content {
+  display: block;
+  width: 100%;
+  min-height: 0 !important;
+  /* height는 expandTemplatePreviewContentTextarea가 scrollHeight로 설정 (!important 금지) */
+  max-height: none !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+  resize: none;
+  box-sizing: border-box;
+  flex: 0 0 auto !important;
+  field-sizing: content;
+}
+
+.pol-lexical-editor-root--template-preview tr:has(.pol-template-input--content),
+.pol-lexical-editor-root--template-preview tr:has(.pol-template-input--content-preview),
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content),
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content-preview) {
+  height: auto !important;
+  max-height: none !important;
+}
+
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content)
+  > .pol-lex-table-cell,
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content)
+  > td,
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content)
+  > th,
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content-preview)
+  > .pol-lex-table-cell,
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content-preview)
+  > td,
+.pol-lexical-editor-root--template-preview
+  tr:has(.pol-template-input--content-preview)
+  > th,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content)
+  > .pol-lex-table-cell,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content)
+  > td,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content)
+  > th,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content-preview)
+  > .pol-lex-table-cell,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content-preview)
+  > td,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']:has(.pol-template-input--content-preview)
+  > th {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pol-lexical-editor-root--template-preview
+  .pol-template-field--content
+  .pol-template-field-stack,
+.pol-lexical-editor-root--template-preview
+  .pol-lex-table-cell
+  .pol-template-field--content
+  .pol-template-field-stack,
+.pol-lexical-editor-root--template-preview
+  td
+  .pol-template-field--content
+  .pol-template-field-stack {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > .pol-lex-table-cell
+  .pol-template-input-field-host,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > td
+  .pol-template-input-field-host,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height]:not([data-pol-row-height=''])
+  > .pol-lex-table-cell
+  .pol-template-input-field-host,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height]:not([data-pol-row-height=''])
+  > td
+  .pol-template-input-field-host,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > .pol-lex-table-cell
+  .pol-template-field,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > td
+  .pol-template-field,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > .pol-lex-table-cell
+  .pol-template-field-stack,
+.pol-lexical-editor-root--template-preview
+  tr[data-pol-row-height-manual='1']
+  > td
+  .pol-template-field-stack {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.pol-lexical-editor-root--draft:not(.pol-lexical-editor-root--template-preview)
+  .pol-lex-table-cell
+  .pol-template-field--content
+  .pol-template-field-stack,
+.pol-lexical-editor-root--draft:not(.pol-lexical-editor-root--template-preview)
+  td
+  .pol-template-field--content
+  .pol-template-field-stack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 2px;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input--content,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input--content {
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pol-lexical-editor-root--draft
+  tr[data-pol-row-height-manual='1']
+  > .pol-lex-table-cell:has(.pol-template-field--content),
+.pol-lexical-editor-root--draft
+  tr[data-pol-row-height-manual='1']
+  > td:has(.pol-template-field--content) {
+  overflow: visible;
+}
+
+.pol-lex-table-cell .pol-template-field--content .pol-template-field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pol-lex-table-cell .pol-template-field-period {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+.pol-lex-table-cell .pol-template-field-datefield--period {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+
+.pol-lex-table-cell .pol-template-field--checkbox,
+.pol-lex-table-cell .pol-template-field--radio,
+.pol-lex-table-cell [data-template-field-type='checkbox'],
+.pol-lex-table-cell [data-template-field-type='radio'] {
+  margin: 0;
+  gap: 4px 8px;
+}
+
+.pol-lex-table-cell .pol-template-field-checkbox,
+.pol-lex-table-cell .pol-template-field-radio {
+  width: 100%;
+  max-width: 100%;
+}
+
+.pol-lex-table-cell .pol-template-input-with-icon {
+  width: 100%;
+  min-width: 0;
+}
+
+tr[data-pol-row-height-manual='1'] > .pol-lex-table-cell .pol-template-input-with-icon,
+tr[data-pol-row-height-manual='1'] > td .pol-template-input-with-icon {
+  height: 100%;
+}
+
+/* 기안 작성 — 레이아웃 잠금, 필드만 입력 */
+.pol-lexical-editor-root--draft .pol-lexical-content-editable {
+  caret-color: transparent;
+}
+
+.pol-lexical-editor-root--draft .pol-lexical-content-editable:focus {
+  outline: none;
+}
+
+.pol-lexical-editor-root--draft .pol-template-input:not(:read-only):not(:disabled) {
+  background: #fff;
+  color: inherit;
+  cursor: text;
+}
+
+.pol-lexical-editor-root--draft .pol-template-input--dropdown:not(:disabled) {
+  cursor: pointer;
+}
+
+.pol-lexical-editor-root--draft .pol-template-input--date:not(:read-only):not(:disabled),
+.pol-lexical-editor-root--draft .pol-template-input--time:not(:read-only):not(:disabled) {
+  cursor: pointer;
+}
+
+/* 결재 양식 편집 — 좌측 필드 팔레트 */
+.approval-form-field-palette {
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #2f3640;
+  color: #e8eaed;
+  border-right: 1px solid #1f242b;
+}
+
+.approval-form-field-palette__header {
+  border-bottom: 1px solid #3d4654;
+  padding: 10px 12px;
+}
+
+.approval-form-field-palette__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.approval-form-field-palette__desc {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #b8bec8;
+}
+
+.approval-form-field-palette__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 0 12px;
+}
+
+.approval-form-field-palette__section + .approval-form-field-palette__section {
+  margin-top: 2px;
+  border-top: 1px solid #3d4654;
+}
+
+.approval-form-field-palette__section-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.approval-form-field-palette__section-header:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.approval-form-field-palette__section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.approval-form-field-palette__section-chevron {
+  font-size: 18px;
+  color: #b8bec8;
+}
+
+.approval-form-field-palette__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 8px 8px;
+}
+
+.approval-form-field-palette__grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.approval-form-field-palette__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 6px 2px;
+  border: 1px solid #4a5563;
+  border-radius: 6px;
+  background: #3a424f;
+  color: #e8eaed;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.approval-form-field-palette__item:hover:not(:disabled) {
+  border-color: #6ea8fe;
+  background: #454f5d;
+}
+
+.approval-form-field-palette__item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.approval-form-field-palette__item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #2a313b;
+  color: #d1d5db;
+}
+
+.approval-form-field-palette__item-label {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  color: #e5e7eb;
+  word-break: keep-all;
+}
+
+[data-template-field-type='approvalLine'] {
+  margin: 8px 0;
+}
+
+.pol-template-approval-line-field-host {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0;
+}
+
+.pol-lex-table-wrap .pol-template-field--approvalLine {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pol-lex-table-wrap--float-left .pol-template-field--approvalLine,
+.pol-lex-table-wrap--float-right .pol-template-field--approvalLine {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pol-template-field--approvalLine {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pol-lex-table-wrap--inline .pol-template-field--approvalLine,
+.pol-lex-table-wrap--float-left .pol-template-field--approvalLine,
+.pol-lex-table-wrap--float-right .pol-template-field--approvalLine {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.pol-template-field--approvalLine .pol-template-approval-line-table {
+  width: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0;
+}
+
+.pol-template-approval-line-label-col {
+  width: auto;
+}
+
+.pol-template-approval-line-box-name {
+  background: #f2f2f2;
+  border: 1px solid #bbb;
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.05em;
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-header {
+  background: #f8fafc;
+  border: 1px solid #bbb;
+  padding: 1px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  line-height: 1.15;
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-sign {
+  border: 1px solid #bbb;
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-row-label {
+  background: #f2f2f2;
+  border: 1px solid #bbb;
+  padding: 1px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 600;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.pol-template-approval-line-extra-row .pol-template-approval-line-extra-cell {
+  border: 1px solid #bbb;
+  padding: 2px 4px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-extra-input {
+  width: 100%;
+}
+
+.pol-template-approval-line-extra-input .text-field__input,
+.pol-template-approval-line-extra-input input,
+.pol-template-approval-line-extra-input-field {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 11px;
+  text-align: center;
+  min-height: 24px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-header-role {
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pol-template-approval-line-header-sign {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #444;
+}
+
+.pol-template-approval-line-sign.is-skipped,
+.pol-template-approval-line-sign.pol-form-cell-diagonal {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cline x1='100' y1='0' x2='0' y2='100' stroke='%23000000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+.pol-template-approval-line-sign-skip {
+  color: transparent;
+}
+
+.pol-template-field--approvalLine.pol-template-field--selected .pol-template-approval-line-table {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.approval-form-approval-line-panel__section + .approval-form-approval-line-panel__section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-outline-variant, #ddd);
+}
+
+.approval-form-approval-line-panel__section-title {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface, #1a1a1a);
+}
+
+.approval-form-approval-line-panel__order-title {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant, #666);
+}
+
+.approval-form-approval-line-panel__order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approval-form-approval-line-panel__order-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-outline-variant, #ddd);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.approval-form-approval-line-panel__order-item.is-active {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.approval-form-approval-line-panel__order-grip {
+  display: inline-flex;
+  color: #94a3b8;
+}
+
+.approval-form-approval-line-panel__order-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-on-surface, #1a1a1a);
+}
+
+.approval-form-approval-line-panel__order-actions {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.approval-form-approval-line-panel__order-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.approval-form-approval-line-panel__order-actions button:hover:not(:disabled) {
+  background: var(--color-surface-container, #f0f0f0);
+}
+
+.approval-form-approval-line-panel__order-actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.approval-form-approval-line-panel__hint {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant, #666);
+}
+
+.approval-form-approval-line-panel__extra-rows {
+  border-top: 1px solid var(--color-outline-variant, #dadce0);
+  padding-top: 12px;
+}
+
+.approval-form-approval-line-panel__extra-rows-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.approval-form-approval-line-panel__extra-rows-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface, #1f1f1f);
+}
+
+.approval-form-approval-line-panel__extra-rows-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approval-form-approval-line-panel__extra-row {
+  position: relative;
+  padding: 10px 36px 10px 10px;
+  border: 1px solid var(--color-outline-variant, #dadce0);
+  border-radius: 8px;
+  background: var(--color-surface-container-lowest, #fff);
+}
+
+.approval-form-approval-line-panel__extra-row-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-on-surface-variant, #666);
+  cursor: pointer;
+}
+
+.approval-form-approval-line-panel__extra-row-remove:hover {
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+}
+
+.approval-form-approval-line-panel__extra-row-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-on-surface, #1f1f1f);
+  cursor: pointer;
+}
+
+.approval-form-approval-line-panel__extra-row-check input {
+  margin: 0;
+}
+
+/* 미리보기 열림 — 편집기 표·블록 편집 UI가 모달 위로 겹치지 않도록 숨김 */
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-table-block-control,
+.approval-form-editor-page--preview-open .editor-workspace .table-cell-action-button-container,
+.approval-form-editor-page--preview-open .editor-workspace .TableCellResizer__resizer,
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-form-block-control,
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-logo-title-header-control,
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-layout-resize-gutter,
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-table-drop-indicator,
+.approval-form-editor-page--preview-open .editor-workspace table.pol-lex-table--cell-menu-active,
+.approval-form-preview-modal .pol-lex-table-block-control,
+.approval-form-preview-modal .table-cell-action-button-container,
+.approval-form-preview-modal .TableCellResizer__resizer,
+.approval-form-preview-modal .pol-lex-form-block-control,
+.approval-form-preview-modal .pol-lex-logo-title-header-control,
+.approval-form-preview-modal .pol-lex-layout-resize-gutter,
+.approval-form-preview-modal .pol-lex-table-drop-indicator,
+.approval-form-preview-modal table.pol-lex-table--cell-menu-active {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.approval-form-editor-page--preview-open .editor-workspace .pol-lex-table-cell-selected::after,
+.approval-form-preview-modal .pol-lex-table-cell-selected::after {
+  display: none !important;
+}
+
+/* 결재 양식 스니펫 공통 */
+.pol-form-snippet table,
+[data-form-snippet] {
+  width: 100%;
+}
+
+[data-form-snippet] [style*='writing-mode:vertical-rl'] {
+  text-align: center;
+}
+
+.approval-form-editor-page .pol-lex-page-canvas [data-form-snippet]:not([data-pol-layout='logo-title-header']),
+.approval-form-preview-modal [data-form-snippet]:not([data-pol-layout='logo-title-header']) {
+  font-size: 11px;
+}
+
+.pol-form-cell-diagonal,
+.pol-lex-table-cell.pol-form-cell-diagonal,
+td.pol-form-cell-diagonal,
+th.pol-form-cell-diagonal {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cline x1='100' y1='0' x2='0' y2='100' stroke='%23000000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+/* 결재 양식 편집 — 우측 필드 속성 패널 */
+.approval-form-field-property-panel {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--color-outline-variant, #ddd);
+  background: var(--color-surface, #fff);
+}
+
+.approval-form-field-property-panel__header {
+  border-bottom: 1px solid var(--color-outline-variant, #ddd);
+  padding: 10px 12px;
+}
+
+.approval-form-field-property-panel__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface, #1a1a1a);
+}
+
+.approval-form-field-property-panel__type {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--color-on-surface-variant, #666);
+}
+
+.approval-form-field-property-panel__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.approval-form-field-property-panel__close:hover {
+  background: var(--color-surface-container, #f0f0f0);
+}
+
+.approval-form-field-property-panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.approval-form-field-property-panel__empty {
+  padding: 16px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant, #666);
+}
+
+.pol-draft-table-expand-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--color-outline-variant, #c8c8c8);
+  border-radius: 8px;
+  background: var(--color-surface, #fff);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  pointer-events: auto;
+  transform: translate(-100%, calc(-100% - 8px));
+  white-space: nowrap;
+}
+
+.pol-draft-table-expand-toolbar__btn {
+  min-width: 52px;
+  height: 28px !important;
+  padding-inline: 10px !important;
+  font-size: 12px !important;
+  line-height: 1;
+  box-shadow: none !important;
+}
+
+.pol-lexical-editor-root--draft .pol-draft-table-expand-toolbar {
+  user-select: none;
+}

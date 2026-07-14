@@ -1,0 +1,39 @@
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * Lexical Playground TableCellResizer — 이 프로젝트용으로 복사됨
+ */
+
+.TableCellResizer__resizer {
+  position: absolute;
+  touch-action: none;
+  z-index: 110;
+  /* 셀 블록 선택 드래그를 가리지 않음 — 가장자리 호버 시에만 클릭 */
+  pointer-events: none;
+}
+
+.TableCellResizer__resizer.is-hot {
+  pointer-events: auto;
+}
+
+.TableCellResizer__resizer.TableCellResizer__ui--row {
+  cursor: row-resize;
+}
+
+.TableCellResizer__resizer.TableCellResizer__ui--col {
+  cursor: col-resize;
+}
+
+.pol-lex-page-canvas > .TableCellResizer__resizer {
+  z-index: 110;
+}
+
+@media (pointer: coarse) {
+  .TableCellResizer__resizer {
+    background-color: #adf;
+    mix-blend-mode: color;
+  }
+}

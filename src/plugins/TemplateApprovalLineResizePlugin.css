@@ -1,0 +1,19 @@
+.pol-template-approval-line-resize-corner {
+  position: absolute;
+  z-index: 125;
+  width: 14px;
+  height: 14px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: nwse-resize;
+  border: 2px solid #2563eb;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+  box-sizing: border-box;
+}
+
+.pol-template-approval-line-resize-corner.is-hot {
+  border-color: #76b6ff;
+  background: #eff6ff;
+}

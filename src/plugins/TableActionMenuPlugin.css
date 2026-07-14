@@ -1,0 +1,286 @@
+/* Lexical Playground 표 셀 액션 버튼·드롭다운 (간소화) */
+
+.table-cell-action-button-container {
+  position: absolute;
+  z-index: 125;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.table-cell-action-button-container.table-cell-action-button-container--active {
+  opacity: 1;
+}
+
+.table-cell-action-button-container.table-cell-action-button-container--inactive {
+  opacity: 0;
+  pointer-events: none;
+}
+
+table.pol-lex-table.pol-lex-table--cell-menu-active {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.table-cell-action-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #374151;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.table-cell-action-button:hover {
+  background: #f3f4f6;
+}
+
+.table-cell-action-button i.chevron-down {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #4b5563;
+  background: none;
+}
+
+.dropdown {
+  z-index: 10001;
+  display: block;
+  position: fixed;
+  box-shadow:
+    0 12px 28px 0 rgba(0, 0, 0, 0.2),
+    0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  min-height: 40px;
+  background-color: #fff;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+
+.dropdown .item {
+  margin: 0 8px;
+  padding: 8px 10px;
+  color: #050505;
+  cursor: pointer;
+  line-height: 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 6px;
+  border: 0;
+  min-width: 180px;
+  max-width: 280px;
+  text-align: left;
+}
+
+.dropdown .item:first-child {
+  margin-top: 8px;
+}
+
+.dropdown .item:last-child {
+  margin-bottom: 8px;
+}
+
+.dropdown .item:hover {
+  background-color: #f3f4f6;
+}
+
+.dropdown .item .text {
+  flex-grow: 1;
+}
+
+.dropdown hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 4px 8px;
+}
+
+.pol-lex-table-menu-hint {
+  margin: 8px 12px 4px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+/* 배경색 모달 */
+.pol-lex-table-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.pol-lex-table-modal {
+  background: #fff;
+  border-radius: 10px;
+  min-width: 260px;
+  max-width: 90vw;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.pol-lex-table-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pol-lex-table-modal__header button {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.pol-lex-table-modal__body {
+  padding: 16px;
+}
+
+.pol-lex-table-color-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pol-lex-table-color-picker__grid button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pol-lex-table-color-picker__grid button.is-active {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.pol-lex-table-color-picker__custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.pol-lex-table-color-picker__custom input[type='color'] {
+  width: 40px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.pol-lex-table-color-picker__clear {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown .item.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.pol-lex-table-size-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.pol-lex-table-size-picker__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.pol-lex-table-size-picker__field input {
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.pol-lex-table-size-picker__quick {
+  display: flex;
+  gap: 6px;
+}
+
+.pol-lex-table-size-picker__quick button,
+.pol-lex-table-size-picker__apply {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pol-lex-table-size-picker__quick button:hover,
+.pol-lex-table-size-picker__apply:hover {
+  background: #f3f4f6;
+}
+
+.pol-lex-table-size-picker__apply {
+  width: 100%;
+}
+
+.pol-lex-table-size-picker__hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+.pol-lex-table-color-picker__clear:hover {
+  background: #f9fafb;
+}
+
+/* 표 래퍼 — Lexical hasHorizontalScroll DOM 유지, 내부 스크롤바만 숨김 */
+.pol-lex-table-scroll-wrapper {
+  overflow: visible !important;
+  margin: 8px 0 16px;
+}
+
+.pol-lex-table-scroll-wrapper > .pol-lex-table {
+  margin: 0;
+}

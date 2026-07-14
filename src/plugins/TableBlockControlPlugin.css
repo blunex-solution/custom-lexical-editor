@@ -1,0 +1,90 @@
+.pol-lex-table-block-control {
+  position: absolute;
+  z-index: 120;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.pol-lex-page-canvas > .pol-lex-table-block-control {
+  z-index: 120;
+}
+
+.pol-lex-table-block-control--dragging {
+  pointer-events: none;
+}
+
+.pol-lex-table-block-control--dragging .pol-lex-table-block-control__move {
+  cursor: grabbing;
+}
+
+.pol-lex-table-block-control--nested .pol-lex-table-block-control__move {
+  top: 2px;
+  left: 2px;
+  z-index: 2;
+}
+
+.pol-lex-table-block-control__frame {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #60a5fa;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25);
+  pointer-events: none;
+}
+
+.pol-lex-table-block-control--pinned .pol-lex-table-block-control__frame {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.pol-lex-table-block-control__move {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  background: #fff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  cursor: grab;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.18);
+}
+
+.pol-lex-table-block-control__move:active {
+  cursor: grabbing;
+}
+
+.pol-lex-table-block-control__resize {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: nwse-resize;
+  border: 2px solid #2563eb;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.pol-lex-table-block-control__hint {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  font-size: 10px;
+  color: #2563eb;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  padding: 2px 6px;
+  pointer-events: auto;
+  cursor: pointer;
+}

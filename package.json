@@ -1,0 +1,89 @@
+{
+  "name": "@blunex/custom-lexical-editor",
+  "version": "0.1.1",
+  "description": "Electronic approval Lexical rich-text editor",
+  "type": "module",
+  "main": "./dist/custom-lexical-editor.cjs",
+  "module": "./dist/custom-lexical-editor.js",
+  "exports": {
+    ".": {
+      "import": "./dist/custom-lexical-editor.js",
+      "require": "./dist/custom-lexical-editor.cjs",
+      "default": "./dist/custom-lexical-editor.js"
+    },
+    "./style.css": "./dist/custom-lexical-editor.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@excalidraw/excalidraw": "^0.18.0",
+    "@lexical/code": "^0.45.0",
+    "@lexical/extension": "^0.45.0",
+    "@lexical/history": "^0.45.0",
+    "@lexical/html": "^0.45.0",
+    "@lexical/link": "^0.45.0",
+    "@lexical/list": "^0.45.0",
+    "@lexical/mark": "^0.45.0",
+    "@lexical/markdown": "^0.45.0",
+    "@lexical/react": "^0.45.0",
+    "@lexical/rich-text": "^0.45.0",
+    "@lexical/selection": "^0.45.0",
+    "@lexical/table": "^0.45.0",
+    "@lexical/utils": "^0.45.0",
+    "lexical": "^0.45.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@lexical/code": "^0.45.0",
+    "@lexical/extension": "^0.45.0",
+    "@lexical/history": "^0.45.0",
+    "@lexical/html": "^0.45.0",
+    "@lexical/link": "^0.45.0",
+    "@lexical/list": "^0.45.0",
+    "@lexical/mark": "^0.45.0",
+    "@lexical/markdown": "^0.45.0",
+    "@lexical/react": "^0.45.0",
+    "@lexical/rich-text": "^0.45.0",
+    "@lexical/selection": "^0.45.0",
+    "@lexical/table": "^0.45.0",
+    "@lexical/utils": "^0.45.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "lexical": "^0.45.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://www.npmjs.com/package/@blunex/custom-lexical-editor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blunex/custom-lexical-editor.git"
+   
+  },
+  "bugs": {
+     "url": "https://github.com/blunex/custom-lexical-editor/issues"
+   }
+  "keywords": [
+    "lexical",
+    "editor",
+    "eapproval",
+    "blunex",
+    "react"
+  ],
+  "license": "UNLICENSED",
+  "author": "blunex"
+}
